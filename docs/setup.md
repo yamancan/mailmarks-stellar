@@ -158,7 +158,7 @@ The command took 29.5 s in all. `try/approval-proof.json` (2,336 bytes) is accep
 
 ## 6. The owner's email (when DKIM is on)
 
-Proved on 21 Nov in the final delivery image on the Mac (docs/docker.md, "Final delivery image"), and in this
+Proved on 21 Nov in the final delivery image on the Mac (docs/docker.md, "First delivery image"; built again from the public tree on 2 Dec, "Delivery image from the public tree"), and in this
 walk-through on the final deployment ("Run on the final deployment with the owner's email", above). It needs the pinned DKIM key record for `google._domainkey.trionlabs.dev` in `prover/keys/`
 (there since 21 Nov, docs/dkim-key.md) and the delivery files above. On the Mac it runs in the delivery image, with the email copied from
 its private folder into a temporary folder (docs/docker.md).

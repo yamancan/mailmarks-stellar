@@ -90,7 +90,31 @@ the container sees this one email and nothing else in the private folder. The co
 - **Key record:** the run needs the delivery DKIM key record in the image's `prover/keys/`, so it happens with the
   final delivery image.
 
-## Final delivery image, 21 Nov 2026
+## Delivery image from the public tree, 2 Dec 2026
+
+The Dockerfile in this repository was hardened after 21 Nov (Node 24.22.3 base pinned by digest, runs as the
+unprivileged `node` user), so the delivery image was built again from this repository's tree with the four delivery
+files in `circuits/build/delivery/` (their SHA-256s match docs/setup.md), and run on the owner's real approval email
+with the flow above: the email copied into a `mktemp` folder outside the repository, only that folder mounted,
+`--network none`, `--user "$(id -u):$(id -g)"`, the folder deleted by the `trap`. Nothing from the email was printed or
+kept. Apple M4 Pro, Docker Desktop, engine 29.7.2, linux/amd64 under Rosetta.
+
+| What | Value |
+|---|---|
+| Image | `mailmarks-prover:amd64`, linux/amd64, Node v24.22.3 x64, user `node` |
+| **Delivery image digest** (index, local) | `sha256:9f0dd875ef2080d95af5d4035dacaf57041711e88258be4e3b47e2f33efaaed3` |
+| Size | 380 MB (content) |
+| `docker save` file | 379,602,944 bytes, SHA-256 `d32f288e22ae821939e503d025c09e517e5b3dd61aa7e022b755a2c5f489b195` |
+| Build | 13 s (base layers cached) |
+| `docker run --network none` on the owner's email | 24.7 s by the prover's count (29 s with the container's start), **proving 20.3 s** (emulated), proof check 0.1 s |
+| Output | `approval-proof.json`, checked with the delivery vk inside the image; its 7 public signals (nullifier included) equal those of `docs/fixtures/approval-proof.json`, the proof recorded on testnet |
+
+That run's `approval-proof.json` served only the comparison and was not kept.
+
+## First delivery image, 21 Nov 2026 (history: built from the Dockerfile before the hardening)
+
+The image of 21 Nov, built from the delivered tree before the Dockerfile change above. Kept as history; the
+delivery image is the one of 2 Dec.
 
 Built on the Mac from the delivered tree (Apple M4 Pro, Docker Desktop 4.87.0, engine 29.7.2,
 linux/amd64 under Rosetta), and run on the owner's real approval email with the flow above: the email copied into a
@@ -100,7 +124,7 @@ linux/amd64 under Rosetta), and run on the owner's real approval email with the 
 | What | Value |
 |---|---|
 | Image | `mailmarks-prover:amd64`, linux/amd64 |
-| **Delivery image digest** (index, local) | `sha256:9bfaaaf416a475f2ed71f638f56f4964cd85afa67dd21ca8d16549956ab1aa78` |
+| Image digest of 21 Nov (index, local) | `sha256:9bfaaaf416a475f2ed71f638f56f4964cd85afa67dd21ca8d16549956ab1aa78` |
 | Size | 379 MB (content) |
 | `docker save` file | 379,357,696 bytes, SHA-256 `70e40131a54878c86cf61d5cd214561b263883b59fded11c8dbf48a7be561790` |
 | What it carries | `circuits/build/delivery/` (wasm, zkey and vk with the SHA-256s in docs/setup.md, checked inside the image) and `prover/keys/trionlabs.dev-google.json`; no DEV key |

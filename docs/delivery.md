@@ -17,7 +17,7 @@ check it. Written 21 Nov 2026. The contracts were deployed to testnet on 20 Nov 
 | Nullifier from the canonical signature, re-randomized proofs included | docs/template.md; `circuits/test/groth16.test.js` (two proofs, one nullifier); `replay_is_rejected` (contracts) | Done |
 | Tests reject bad signatures, wrong senders, malformed or altered fields | `npm test --prefix circuits`: 40 tests with the DEV key (without it, 39 pass and the Groth16 test is skipped), listed in docs/circuit.md, "Tests" | Done |
 | CLI, offline | `npm run prove --prefix prover`; docs/prover.md; network-off test in `prover/test/prove.test.js` | Done |
-| Docker image, networking disabled | `Dockerfile`; docs/docker.md, "Final delivery image": `sha256:9bfaaaf4…1aa78`, run on the owner's email with `--network none` | Done |
+| Docker image, networking disabled | `Dockerfile`; docs/docker.md, "Delivery image from the public tree": `sha256:9f0dd875…aaed3`, run on the owner's email with `--network none` | Done |
 | No email upload; only the proof and public inputs leave | docs/approval-proof.md; the page refuses `.eml` files (`web/e2e/page.spec.ts`) | Done |
 | Dockerfile and image digest public | `Dockerfile` and the digest (docs/docker.md) are in the repo; the image itself on request | Done; image not published (Deviations) |
 | Linux benchmark | docs/circuit.md, "Linux: linux/amd64 under Rosetta" | Done, emulated (Deviations) |
@@ -43,7 +43,7 @@ check it. Written 21 Nov 2026. The contracts were deployed to testnet on 20 Nov 
 | Persistent storage, TTL and restoration | docs/contract-storage.md; `archived_entries_after_ttl` | Done |
 | Typed errors, resource profiling | `Error` in `lib.rs`; docs/contract-storage.md (`wasm_submit_resources`) | Done |
 | Six rejection tests; no rejection creates a record | `contracts/approval-registry/tests/registry.rs`: `replay_is_rejected` (with a re-randomized proof), `wrong_project_is_rejected`, `wrong_artifact_is_rejected`, `wrong_wallet_is_rejected`, `unregistered_key_is_rejected`, `tampered_proof_is_rejected` (false return and malformed proof); each checks no new entry | Done |
-| Tests passing on GitHub | [Contract test runs](https://github.com/yamancan/mailmarks-stellar/actions/workflows/contracts.yml) | [Local test results](evidence/contract-tests/cargo-test.txt) |
+| Tests passing on GitHub | [Passing run on `main`, 26 Nov](https://github.com/yamancan/mailmarks-stellar/actions/runs/45830413913) ([all runs](https://github.com/yamancan/mailmarks-stellar/actions/workflows/contracts.yml)); [local test results](evidence/contract-tests/cargo-test.txt) | Done |
 | Stellar Expert links: final contracts | docs/deployments/README.md (four contracts, eight transactions) | Done |
 | Stellar Expert links: one valid approval, five rejections | docs/evidence/README.md: wrong project #3, unregistered key #5, wrong artifact #8, tampered proof #8, replay #6; the valid approval `179c5f49…6f22a2` | Done |
 
@@ -76,7 +76,7 @@ explicit byte checks instead of zk-regex".
 the buffer, the key and the approval registry are made again. docs/circuit.md, "Open"; docs/setup.md.
 
 **Public copy; image and delivery proving files on request.** The public repository is one commit made from the
-delivered tree; the development history stays private. The Dockerfile, the image digest (`sha256:9bfaaaf4…1aa78`,
+delivered tree; the development history stays private. The Dockerfile, the image digest (`sha256:9f0dd875…aaed3`, built from this repository's Dockerfile,
 docs/docker.md) and the reference artifact with its hash (`reference/`) are in it. The image and the delivery
 proving files (the zkey is 456 MB) are not published: the image goes to no registry, and both are available on
 request, the image as a `docker save` file. So the path anyone can follow from the repository alone is the DEV key
