@@ -191,6 +191,7 @@ The contracts were deployed to Stellar testnet on 20 Nov 2026 (UTC). The archive
 | Claim | Evidence |
 |---|---|
 | A real email, proved and recorded from the page | [179c5f49…](https://stellar.expert/explorer/testnet/tx/179c5f492ad67c5ba541d56eb3826b467564517b1fc304ddc37bc45eb86f22a2) |
+| A second email, recorded from a clean machine's page | [c098849b…](https://stellar.expert/explorer/testnet/tx/c098849b2666950efe01f36a23047d265cd60ec0c650a99e630001f6be1b696e) |
 | The same email cannot record twice (NullifierUsed #6) | [5d2d0100…](https://stellar.expert/explorer/testnet/tx/5d2d010091b94d26b03317ec8311b8b2bdd0215dd096a15d14ffa602c08847be) |
 | Wrong project, unknown DKIM key, wrong file, tampered proof are refused | [docs/evidence/](docs/evidence/README.md) |
 | A contract reads the result: `true` for the file, `false` for a changed hash | [testnet-check.txt](docs/evidence/testnet-check.txt) |
@@ -210,9 +211,9 @@ The scope is in [docs/scope.md](docs/scope.md); each acceptance item and its evi
 - **Soroban contracts**: `contracts/groth16-verifier`, `contracts/dkim-registry`, `contracts/approval-registry`,
   `contracts/consumer`, [docs/contract-storage.md](docs/contract-storage.md), [docs/deploy.md](docs/deploy.md).
 - **Page and evidence**: `web/`, this README, `docs/evidence/`.
-- **Clean machine**: a new linux/amd64 container went from nothing to `approval-proof.json` with a test email
-  (20 Nov) and with the real email in the delivery image (21 Nov), ending with `is_approved` true
-  ([docs/setup.md](docs/setup.md), [docs/docker.md](docs/docker.md)). The page step was run on the owner's Mac.
+- **Clean machine**: a new linux/amd64 container went through the whole README flow on 2 Dec, from install to a
+  second real email proved offline, recorded from the page it served and `is_approved` true
+  ([docs/setup.md](docs/setup.md), [docs/evidence/clean-machine/](docs/evidence/clean-machine/README.md)).
 
 </details>
 

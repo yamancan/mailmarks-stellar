@@ -10,6 +10,28 @@ Every command below ran as written, except `git clone`: the rehearsal unpacked t
 delivery image on the Mac (docs/docker.md), and these steps were run again with it on the final deployment (below). The
 delivery key and the pinned DKIM key exist since 21 Nov (below, and docs/dkim-key.md).
 
+## Full flow from a clean machine, page step included (2 Dec 2026)
+
+The README from nothing to a recorded approval, in a new, empty linux/amd64 container on the final deployment, with a
+second real approval email (Subject `emailmark mailmarks dc9d4150…44415 GAUD…FNAG`, approving
+`reference/hello-release-0.1.1.mjs`). Docker Desktop, engine 29.7.2, Rosetta 2; `debian:bookworm-slim` at the digest
+above (Debian 12.15, `x86_64`); the repository from `git archive` of this tree, unpacked as the new user `clean`.
+
+| Step | Time (emulated) |
+|---|---|
+| 1. `apt-get install curl ca-certificates`, user `clean` (root) | 34 s |
+| 2. nvm install script (v0.40.3); `nvm install` (Node v24.22.3, npm 11.19.1); `npm ci --prefix prover`; `npm ci --prefix web` | 1 s; 10 s; 10 s; 27 s |
+| 3. the four delivery files copied in; their SHA-256s checked in the container, equal to "The delivery key" | |
+| 5. network off (`docker network disconnect bridge`; a DNS lookup failed), then `npm run prove` on the email | 41 s (prover: 37.7 s; checks 0.8 s, witness 3.7 s, **proving 33.0 s**, proof check 0.2 s) |
+| README step 4: network back on, `npm run preview --prefix web -- --host 0.0.0.0` in the container, port published to 127.0.0.1 only | |
+| README step 5: http://127.0.0.1:4173 in the Mac's browser; `approval-proof.json` dropped, the wallet named in the email connected (Varial), Record signed | ledger 6035733 |
+| status: `Chain.isApproved` from the container | `true` |
+
+The email was handled as in "Run on the final deployment with the owner's email" below: copied into one empty
+`mktemp` folder mounted read-only at `/mail`, deleted by a `trap` when the proof was written; the folder was empty
+afterwards. Only `approval-proof.json` (public data) left the container. Transaction and records:
+docs/evidence/clean-machine/.
+
 ## Run on the final deployment with the owner's email (21 Nov 2026)
 
 The same walk-through again, on the final deployment, by the steps below as written:

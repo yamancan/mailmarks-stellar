@@ -57,7 +57,7 @@ check it. Written 21 Nov 2026. The contracts were deployed to testnet on 20 Nov 
 | Shows project, artifact hash and approval status | `web/src/view.ts`; state `28-approved` in `web/e2e/states.spec.ts` | Done |
 | README walkthrough with screenshots | README, "From nothing to a recorded approval" (screenshots from the page's test harness); transaction links in README, "Evidence" | Done |
 | Reference approval sent through a real DKIM provider and recorded from the page | The owner's email from `mintmarks@trionlabs.dev`, Google Workspace DKIM (docs/dkim-key.md), proved on the Mac (`docs/fixtures/approval-proof.json`) and recorded from the page with the owner's wallet on 21 Nov: docs/evidence/valid/; `release_allowed` true through the consumer: docs/evidence/testnet-check.txt | Done |
-| Clean Linux machine, full README flow on the final deployment | docs/setup.md, "Run on the final deployment with the owner's email": a new linux/amd64 container with the delivered tree: install, offline proof of the owner's email (public signals equal to the recorded proof's) and `is_approved` true from the container; the page step (record) was done on the Mac, docs/evidence/valid/ | Deviation: clean machine without the page step |
+| Clean Linux machine, full README flow on the final deployment | docs/setup.md, "Full flow from a clean machine, page step included": a new linux/amd64 container with this repository: install, offline proof of a second real approval email, the page served from the container, the record signed in the wallet (`c098849b…b696e`, docs/evidence/clean-machine/) and `is_approved` true from the container | Done, emulated (Deviations) |
 | One valid approval and five rejected transactions with Stellar Expert links | docs/evidence/ (records written by `web/scripts/evidence.ts`): the valid approval from the page, four rejections and the replay (#6), each with its Stellar Expert link, RPC and Horizon records and screenshot | Done |
 
 ## Deviations from the SOW
@@ -83,12 +83,7 @@ request, the image as a `docker save` file. So the path anyone can follow from t
 with a test-key email (README); the delivery itself is shown by the recorded deployment (docs/deployments/) and
 docs/evidence/.
 
-**Clean machine without the page step.** In a new, empty linux/amd64 container on the final deployment
-(docs/setup.md, "Run on the final deployment with the owner's email"), the install, the offline proof of the owner's
-real email and `is_approved` read from the chain were done. The page and wallet step was not done from the clean
-machine: the approval email's nullifier is already used, so a second record needs a second approval email, and none
-was asked for (decided 21 Nov). The page step was done on the owner's Mac: the valid approval
-`179c5f49…6f22a2`, docs/evidence/valid/.
+**Clean machine with the page step (2 Dec 2026).** On 21 Nov the clean-machine run stopped before the page: the first email's nullifier was used. On 2 Dec a second approval email (reference/hello-release-0.1.1.mjs) went through the whole README flow in a new linux/amd64 container, page step included: docs/setup.md, "Full flow from a clean machine, page step included"; docs/evidence/clean-machine/.
 
 **Built and measured on a Mac.** By the owner's decision of 20 Nov the project runs on an Apple M4 Pro. The delivery
 image is linux/amd64 built under Rosetta, and the Linux figures and the clean-machine rehearsal come from linux/amd64
